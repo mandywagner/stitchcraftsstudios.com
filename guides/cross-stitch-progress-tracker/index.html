@@ -16,7 +16,7 @@
 <link rel="icon" href="../../images/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Questrial&family=Cormorant:wght@300;400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../styles.css?v=202612230904">
+<link rel="stylesheet" href="../../styles.css?v=202612231031">
 <!-- MailerLite Universal -->
 <script>
 (function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[])
@@ -93,7 +93,7 @@ function draw(){if(!img)return;var W=img.width,H=img.height;BAR=Math.max(60,Math
  for(var c=g.c0;c<=g.c1+1;c++){var x=st.ox+c*bs;cx.moveTo(x,0);cx.lineTo(x,H)}
  for(var r=g.r0;r<=g.r1+1;r++){var y=st.oy+r*bs;cx.moveTo(0,y);cx.lineTo(W,y)}cx.stroke();
  cx.strokeStyle='rgba(0,0,0,0.45)';cx.lineWidth=Math.max(1,W/1000);cx.stroke();
- var p=total?done/total:0,pad=BAR*0.22,bx=pad,by=H+pad,bw=W-2*pad,bh=BAR-2*pad;
+ var p=total?done/total:0;try{localStorage.setItem('scs-block-tracker-pct',JSON.stringify({p:Math.round(p*100),done:done,total:total}))}catch(e){}var pad=BAR*0.22,bx=pad,by=H+pad,bw=W-2*pad,bh=BAR-2*pad;
  cx.fillStyle='#f6f1e7';cx.fillRect(0,H,W,BAR);rr(bx,by,bw,bh,'#e3dccf');if(p>0)rr(bx,by,Math.max(bh,bw*p),bh,C[st.color]);
  cx.font='600 '+Math.round(bh*0.5)+'px Century Gothic, Questrial, Arial, sans-serif';cx.textBaseline='middle';cx.textAlign='center';
  var t=Math.round(p*100)+'% done · '+done+' of '+total+' blocks';cx.lineWidth=Math.max(2,bh*0.08);cx.strokeStyle='rgba(255,255,255,0.9)';cx.strokeText(t,W/2,by+bh/2);cx.fillStyle='#2e2822';cx.fillText(t,W/2,by+bh/2);}

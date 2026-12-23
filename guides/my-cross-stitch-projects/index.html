@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="53C5IKJKSmU4XArI0Q8JnHnEzPnyrsy5MnDb-zq51yw">
+<meta name="color-scheme" content="light only">
+<title>My Cross Stitch Projects: Free WIP Tracker | Stitch Crafts Studios</title>
+<meta name="description" content="Free cross stitch project tracker: keep all your WIPs in one place with progress photos, percent done, hours stitched, finish dates and notes. No signup.">
+<link rel="canonical" href="https://stitchcraftsstudios.com/guides/my-cross-stitch-projects/">
+<meta property="og:title" content="My Cross Stitch Projects: Free WIP Tracker | Stitch Crafts Studios">
+<meta property="og:description" content="Free cross stitch project tracker: keep all your WIPs in one place with progress photos, percent done, hours stitched, finish dates and notes. No signup.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://stitchcraftsstudios.com/guides/my-cross-stitch-projects/">
+<meta property="og:image" content="https://stitchcraftsstudios.com/images/loon.jpg">
+<link rel="icon" href="../../images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Questrial&family=Cormorant:wght@300;400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css?v=202612231031">
+<!-- MailerLite Universal -->
+<script>
+(function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[])
+.push(arguments);},l=d.createElement(e),l.async=1,l.src=u,
+n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})
+(window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');
+ml('account', '1533366');
+</script>
+<!-- End MailerLite Universal -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "name": "My Cross Stitch Projects: Free WIP Tracker", "description": "Free cross stitch project tracker: keep all your WIPs in one place with progress photos, percent done, hours stitched, finish dates and notes. No signup.", "author": {"@type": "Organization", "name": "Stitch Crafts Studios"}, "publisher": {"@type": "Organization", "name": "Stitch Crafts Studios", "url": "https://stitchcraftsstudios.com"}, "dateModified": "2026-12-23", "mainEntityOfPage": "https://stitchcraftsstudios.com/guides/my-cross-stitch-projects/"}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="../../" aria-label="Stitch Crafts Studios home"><img src="../../images/wordmark.png" alt="Stitch Crafts Studios" width="270" height="32"></a>
+<nav><a href="../../guides/">Guides</a><a href="../../free-pattern/">Free pattern</a><a href="../../about/">About</a><a class="btn" href="https://www.etsy.com/shop/StitchCraftsStudios">Shop patterns</a></nav>
+</div></header>
+<main>
+<article class="wrap narrow">
+<p class="crumbs"><a href="../../">Home</a> / <a href="../../guides/">Guides</a></p>
+<h1>My Cross Stitch Projects: Free WIP Tracker</h1>
+<script src="../../tools.js?v=2"></script>
+<p>Keep every project you're working on in one place: a progress photo, how far along you are, how many hours you've put in and when you want it done. Time from the <a href="../../guides/cross-stitch-stitch-counter/">stitching timer</a> and progress from the <a href="../../guides/cross-stitch-progress-tracker/">block tracker</a> can go straight onto your projects.</p>
+
+<div class="calc tl" id="pj">
+<div class="tl-stats" id="pjStats"></div>
+<details class="tl-add" id="pjAddBox"><summary>+ Add a project</summary>
+<div class="row"><label>Project name<input id="pjName" maxlength="60" placeholder="Blue Heron"></label><label>Pattern or designer (optional)<input id="pjPat" maxlength="80"></label></div>
+<div class="row"><label>Start date<input type="date" id="pjStart"></label><label>Finish by (optional)<input type="date" id="pjDue"></label><label>Total stitches (optional)<input type="number" id="pjTot" min="0"></label></div>
+<div class="tl-actions"><button type="button" class="tl-btn" id="pjAdd">Add project</button></div><p class="tl-tip" id="pjMsg"></p>
+</details>
+<div class="tl-tabs" id="pjTabs"><button type="button" data-f="wip" class="on">In progress</button><button type="button" data-f="done">Finished</button><button type="button" data-f="all">All</button></div>
+<div id="pjList"></div>
+</div>
+<div id="pjBackup"></div>
+
+<h2>How to use it</h2>
+<ul>
+<li><strong>Add a photo</strong> each time you hit a milestone. Tap the photo to replace it with a newer one.</li>
+<li><strong>Drag the slider</strong> to update how far along you are. If you use the block tracker, tap "Use block tracker" to copy its percentage.</li>
+<li><strong>Log your time</strong> with the stitching timer, or add minutes by hand. Once you've logged some time and progress, you'll see an estimate of how many hours are left.</li>
+<li><strong>Add a finish-by date and total stitches</strong> to see how many stitches a day you need to finish on time.</li>
+</ul>
+<p class="next">Starting something new? Check your floss first with the <a href="../../guides/dmc-floss-stash-tracker/">floss stash tracker</a>.</p>
+
+<script>
+(function(){var S=SCS,$=function(i){return document.getElementById(i)},K='scs-projects',P=S.get(K,[]),f='wip';
+var today=new Date().toISOString().slice(0,10);$('pjStart').value=today;
+function save(){var ok=S.set(K,P);render();return ok}
+function hm(s){s=s||0;var h=Math.floor(s/3600),m=Math.round(s/60)%60;return h?h+' h '+m+' min':m+' min'}
+function days(a,b){return Math.round((new Date(b)-new Date(a))/864e5)}
+function nice(d){return d?new Date(d+'T12:00').toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}):''}
+function bt(){var x=S.get('scs-block-tracker-pct',null);return x&&x.total?x:null}
+function stats(){var w=P.filter(function(p){return p.status!='done'}).length,d=P.length-w,s=P.reduce(function(a,p){return a+(p.secs||0)},0);
+ $('pjStats').innerHTML='<span><strong>'+w+'</strong> in progress</span><span><strong>'+d+'</strong> finished</span><span><strong>'+Math.floor(s/3600)+'</strong> hour'+(Math.floor(s/3600)==1?'':'s')+' stitched</span>'}
+function card(p){var pct=p.pct||0,b=bt(),meta=[];
+ if(p.start)meta.push('Started '+nice(p.start)+(p.status!='done'?' ('+Math.max(0,days(p.start,today))+' days ago)':''));
+ if(p.status=='done'&&p.finished)meta.push('Finished '+nice(p.finished));
+ meta.push(hm(p.secs)+' stitched');
+ var plan='';
+ if(p.status!='done'&&pct>0&&pct<100&&p.secs>=600)plan+='<p class="tl-plan">About <strong>'+hm(p.secs/pct*(100-pct))+'</strong> of stitching left at your pace.</p>';
+ if(p.status!='done'&&p.due&&pct<100){var dl=days(today,p.due)+1;
+  if(dl<1)plan+='<p class="tl-plan">The finish-by date ('+nice(p.due)+') has passed.</p>';
+  else if(p.total>0)plan+='<p class="tl-plan">To finish by '+nice(p.due)+': about <strong>'+Math.ceil(p.total*(100-pct)/100/dl).toLocaleString()+' stitches a day</strong> for '+dl+' day'+(dl>1?'s':'')+'.</p>';
+  else plan+='<p class="tl-plan">'+dl+' day'+(dl>1?'s':'')+' until '+nice(p.due)+'.</p>'}
+ return '<div class="tl-pj'+(p.status=='done'?' done':'')+'" data-id="'+p.id+'">'+
+ '<label class="tl-ph">'+(p.photo?'<img src="'+p.photo+'" alt="">':'<span>+ Add a photo</span>')+'<input type="file" accept="image/*" data-a="photo"></label>'+
+ '<div class="tl-pjb"><h3>'+S.esc(p.name)+'</h3>'+(p.pattern?'<p class="tl-sub">'+S.esc(p.pattern)+'</p>':'')+
+ '<div class="tl-bar"><span style="width:'+pct+'%"></span><em>'+pct+'% done</em></div>'+
+ (p.status!='done'?'<input type="range" min="0" max="100" value="'+pct+'" data-a="pct" aria-label="Percent done">'+(b?'<button type="button" class="tl-link" data-a="bt">Use block tracker ('+b.p+'%)</button>':''):'')+
+ '<p class="tl-meta">'+meta.join(' &middot; ')+'</p>'+plan+
+ '<details><summary>Notes, time and settings</summary>'+
+ '<label class="tl-wide">Notes<textarea rows="3" data-a="notes" placeholder="Fabric, floss changes, who it\u2019s for...">'+S.esc(p.notes||'')+'</textarea></label>'+
+ '<div class="row"><label>Add minutes stitched<input type="number" min="1" data-a="mins" placeholder="30"></label><label>Finish by<input type="date" value="'+(p.due||'')+'" data-a="due"></label><label>Total stitches<input type="number" min="0" value="'+(p.total||'')+'" data-a="total"></label></div>'+
+ '<div class="tl-actions"><button type="button" data-a="addmins">Add minutes</button>'+(p.status=='done'?'<button type="button" data-a="reopen">Move back to in progress</button>':'<button type="button" class="tl-btn" data-a="finish">Mark as finished</button>')+'<button type="button" class="tl-quiet" data-a="del">Delete project</button></div>'+
+ '</details></div></div>'}
+function render(){stats();var l=P.filter(function(p){return f=='all'||(f=='done'?p.status=='done':p.status!='done')});
+ $('pjList').innerHTML=l.length?l.map(card).join(''):'<p class="tl-empty">'+(f=='done'?'No finished projects yet. You\u2019ll get there!':'No projects yet. Tap "+ Add a project" to start.')+'</p>';
+ if(!P.length)$('pjAddBox').open=true}
+function find(el){var c=el.closest('.tl-pj');return c&&P.filter(function(p){return p.id==c.dataset.id})[0]}
+$('pjAdd').onclick=function(){var n=$('pjName').value.trim();if(!n){$('pjMsg').textContent='Give your project a name.';$('pjName').focus();return}
+ P.unshift({id:'p'+Date.now(),name:n,pattern:$('pjPat').value.trim(),start:$('pjStart').value||today,due:$('pjDue').value,total:+$('pjTot').value||0,pct:0,secs:0,notes:'',status:'wip',photo:''});
+ ['pjName','pjPat','pjDue','pjTot'].forEach(function(i){$(i).value=''});$('pjMsg').textContent='';$('pjAddBox').open=false;f='wip';tabs();save()};
+$('pjList').addEventListener('input',function(e){var a=e.target.dataset.a,p=find(e.target);if(!p)return;
+ if(a=='pct'){p.pct=+e.target.value;var c=e.target.closest('.tl-pj');c.querySelector('.tl-bar span').style.width=p.pct+'%';c.querySelector('.tl-bar em').textContent=p.pct+'% done'}
+ if(a=='notes'){p.notes=e.target.value;S.set(K,P)}});
+$('pjList').addEventListener('change',function(e){var a=e.target.dataset.a,p=find(e.target);if(!p)return;
+ if(a=='pct')save();if(a=='due'){p.due=e.target.value;save()}if(a=='total'){p.total=+e.target.value||0;save()}
+ if(a=='photo'){var fl=e.target.files[0];if(!fl)return;var r=new FileReader();r.onload=function(){var i=new Image();i.onload=function(){var s=Math.min(1,700/Math.max(i.width,i.height)),c=document.createElement('canvas');
+  c.width=Math.round(i.width*s);c.height=Math.round(i.height*s);c.getContext('2d').drawImage(i,0,0,c.width,c.height);var old=p.photo;p.photo=c.toDataURL('image/jpeg',0.8);if(!save()){p.photo=old;render()}};i.src=r.result};r.readAsDataURL(fl)}});
+$('pjList').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var a=b.dataset.a,p=find(b);if(!p)return;
+ if(a=='bt'){var x=bt();if(x){p.pct=x.p;save()}}
+ if(a=='addmins'){var inp=b.closest('details').querySelector('[data-a=mins]'),m=+inp.value;if(m>0){p.secs=(p.secs||0)+m*60;save()}else inp.focus()}
+ if(a=='finish'){p.status='done';p.pct=100;p.finished=today;save()}
+ if(a=='reopen'){p.status='wip';p.finished='';save()}
+ if(a=='del'&&confirm('Delete "'+p.name+'"? This can\u2019t be undone.')){P=P.filter(function(q){return q!==p});save()}});
+function tabs(){[].forEach.call($('pjTabs').children,function(x){x.classList.toggle('on',x.dataset.f==f)})}
+[].forEach.call($('pjTabs').children,function(b){b.onclick=function(){f=b.dataset.f;tabs();render()}});
+S.backupBox($('pjBackup'),function(){P=S.get(K,[]);render()});
+render();})();
+</script>
+
+</article>
+<section class="signup" id="signup"><div class="wrap joinrow">
+<div class="joinimg"><img src="../../images/botanical-sampler-freebie.jpg" alt="Free botanical cross stitch sampler pattern stitched in a wooden hoop" width="800" height="644" loading="lazy"></div>
+<div class="joinform"><div class="ml-embedded" data-form="BkST3A"></div>
+<p class="small center"><a href="../../free-pattern/">More about the list</a></p></div>
+</div></section>
+<section class="band"><div class="wrap">
+<h2 class="center">Patterns to try</h2>
+<p class="center">From the Stitch Crafts Studios shop on Etsy.</p>
+<div class="pgrid three"><a class="pcard" href="https://www.etsy.com/listing/1889558924"><img src="../../images/blue-heron.jpg" alt="Blue Heron cross stitch pattern finished in a hoop" loading="lazy"><span>Blue Heron</span></a><a class="pcard" href="https://www.etsy.com/listing/1903739027"><img src="../../images/swan.jpg" alt="Swan cross stitch pattern finished in a hoop" loading="lazy"><span>Swan</span></a><a class="pcard" href="https://www.etsy.com/listing/4646386775"><img src="../../images/polarbear.jpg" alt="Polar Bear cross stitch pattern finished in a hoop" loading="lazy"><span>Polar Bear</span></a></div>
+<p class="center"><a class="btn" href="https://www.etsy.com/shop/StitchCraftsStudios">Browse all patterns</a></p>
+</div></section>
+<section class="wrap"><h2 class="center">More free guides</h2>
+<div class="ggrid"><a class="gcard" href="../../guides/how-to-cross-stitch-for-beginners/"><h3>How to Cross Stitch: A Beginner's Guide</h3><p>Your very first stitches, from reading the chart to tying off.</p><span class="more">Read the guide &rarr;</span></a><a class="gcard" href="../../guides/how-to-finish-cross-stitch/"><h3>Hoops, Backings and More: How to Finish Cross Stitch</h3><p>Wash, press, hoop and back your piece so it's ready to hang or give.</p><span class="more">Read the guide &rarr;</span></a><a class="gcard" href="../../guides/cross-stitch-ornament-finishing/"><h3>How to Make a Cross Stitch Ornament: 3 Easy Ways</h3><p>Mini hoop, flat felt-backed or stuffed pillow ornaments.</p><span class="more">Read the guide &rarr;</span></a></div></section>
+</main>
+<footer><div class="wrap">
+<p><img src="../../images/wordmark.png" alt="Stitch Crafts Studios" width="200" height="24"></p>
+<p>Modern cross stitch patterns by MWDesigns.</p>
+<p><a href="https://www.etsy.com/shop/StitchCraftsStudios">Etsy shop</a> &middot; <a href="../../guides/">Free guides</a> &middot; <a href="../../free-pattern/">Free pattern</a> &middot; <a href="../../about/">About</a></p>
+<p class="small">&copy; 2026 MWDesigns / Stitch Crafts Studios</p>
+</div></footer>
+</body>
+</html>

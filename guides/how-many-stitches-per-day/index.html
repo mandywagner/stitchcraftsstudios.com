@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="53C5IKJKSmU4XArI0Q8JnHnEzPnyrsy5MnDb-zq51yw">
 <meta name="color-scheme" content="light only">
 <title>Cross Stitch Calculator: How Many Stitches a Day to Finish on Time | Stitch Crafts Studios</title>
 <meta name="description" content="Free cross stitch deadline calculator: enter your stitch count and finish date to see how many stitches, and how many minutes, to stitch each day.">
@@ -15,7 +16,7 @@
 <link rel="icon" href="../../images/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Questrial&family=Cormorant:wght@300;400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../styles.css?v=202612222144">
+<link rel="stylesheet" href="../../styles.css?v=202612231031">
 <!-- MailerLite Universal -->
 <script>
 (function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[])
@@ -25,7 +26,7 @@ n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})
 ml('account', '1533366');
 </script>
 <!-- End MailerLite Universal -->
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "name": "Cross Stitch Calculator: How Many Stitches a Day to Finish on Time", "description": "Free cross stitch deadline calculator: enter your stitch count and finish date to see how many stitches, and how many minutes, to stitch each day.", "author": {"@type": "Organization", "name": "Stitch Crafts Studios"}, "publisher": {"@type": "Organization", "name": "Stitch Crafts Studios", "url": "https://stitchcraftsstudios.com"}, "dateModified": "2026-12-22", "mainEntityOfPage": "https://stitchcraftsstudios.com/guides/how-many-stitches-per-day/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "name": "Cross Stitch Calculator: How Many Stitches a Day to Finish on Time", "description": "Free cross stitch deadline calculator: enter your stitch count and finish date to see how many stitches, and how many minutes, to stitch each day.", "author": {"@type": "Organization", "name": "Stitch Crafts Studios"}, "publisher": {"@type": "Organization", "name": "Stitch Crafts Studios", "url": "https://stitchcraftsstudios.com"}, "dateModified": "2026-12-23", "mainEntityOfPage": "https://stitchcraftsstudios.com/guides/how-many-stitches-per-day/"}</script>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -37,7 +38,7 @@ ml('account', '1533366');
 <p class="crumbs"><a href="../../">Home</a> / <a href="../../guides/">Guides</a></p>
 <h1>Cross Stitch Calculator: How Many Stitches a Day to Finish on Time</h1>
 
-<p>Stitching a gift for a birthday, a wedding or Christmas? Work out how much to stitch each day so it's done in time.</p>
+<p>Stitching a gift for a birthday, a wedding or Christmas? Work out how much to stitch each day so it's done in time. Tap a holiday to set the date, and add how many stitches you usually do a day to see when you need to start.</p>
 
 <div class="calc" id="daycalc">
 <div class="row">
@@ -46,7 +47,9 @@ ml('account', '1533366');
 <label>Finish by<input type="date" id="de"></label>
 <label>Days off<input type="number" id="dx" value="0" min="0"></label>
 <label>Stitches per hour<input type="number" id="dh" value="" min="1" placeholder="optional"></label>
+<label>Stitches I usually do a day<input type="number" id="du" value="" min="1" placeholder="optional"></label>
 </div>
+<div class="tl-hol" id="dhol"><span>Finish by:</span><button type="button" data-h="xmas">Christmas</button><button type="button" data-h="val">Valentine's Day</button><button type="button" data-h="easter">Easter</button><button type="button" data-h="mom">Mother's Day</button><button type="button" data-h="dad">Father's Day</button><button type="button" data-h="hall">Halloween</button></div>
 <div class="result" id="dr"></div>
 </div>
 
@@ -71,8 +74,17 @@ var f=['dn','ds','de','dx','dh'].map(function(i){return document.getElementById(
 function r(){var n=+f[0].value,a=new Date(f[1].value),b=new Date(f[2].value),x=+f[3].value||0,h=+f[4].value,o=document.getElementById('dr');
 var days=Math.round((b-a)/864e5)+1-x;if(!(n>0)||!(days>0)){o.innerHTML='Check your dates: the finish date needs to be after the start date.';return}
 var per=Math.ceil(n/days);var txt='Stitch about <strong>'+per.toLocaleString()+' stitches a day</strong> for '+days+' day'+(days>1?'s':'');
-if(h>0){txt+=', which is about <strong>'+Math.ceil(per/h*60)+' minutes a day</strong>'}o.innerHTML=txt+'.';}
-f.forEach(function(el){el.addEventListener('input',r)});r();})();
+if(h>0){txt+=', which is about <strong>'+Math.ceil(per/h*60)+' minutes a day</strong>'}o.innerHTML=txt+'.';pace(n,b,x,days,o);}
+function pace(n,b,x,days,o){
+if(n>0&&days>0){var u=+document.getElementById('du').value;if(u>0){var need=Math.ceil(n/u),ls=new Date(b.getTime()-(need-1+x)*864e5),now=new Date(iso(new Date()));
+ var nd=function(d){return d.toLocaleDateString(undefined,{month:'long',day:'numeric',year:'numeric'})};
+ o.innerHTML+='<br>At your usual '+u.toLocaleString()+' a day it takes <strong>'+need+' stitching day'+(need>1?'s':'')+'</strong>. '+(ls>=now?'Start by <strong>'+nd(ls)+'</strong> to finish on time.':'That’s tight: starting today, you’d finish around <strong>'+nd(new Date(now.getTime()+(need-1+x)*864e5))+'</strong>.')}}}
+function nth(y,m,dow,k){var d=new Date(y,m,1);d.setDate(1+(dow-d.getDay()+7)%7+(k-1)*7);return d}
+function easter(y){var a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f2=Math.floor((b+8)/25),g=Math.floor((b-f2+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=(h+l-7*m+114)%31+1;return new Date(y,mo-1,da)}
+function hol(h,y){return h=='xmas'?new Date(y,11,25):h=='val'?new Date(y,1,14):h=='hall'?new Date(y,9,31):h=='mom'?nth(y,4,0,2):h=='dad'?nth(y,5,0,3):easter(y)}
+[].forEach.call(document.querySelectorAll('#dhol button'),function(btn){btn.onclick=function(){var t=new Date(iso(new Date())),y=t.getFullYear(),d=hol(btn.dataset.h,y);if(d<=t)d=hol(btn.dataset.h,y+1);
+ f[2].value=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);[].forEach.call(document.querySelectorAll('#dhol button'),function(x){x.classList.toggle('on',x==btn)});r()}});
+f.push(document.getElementById('du'));f.forEach(function(el){el.addEventListener('input',r)});r();})();
 </script>
 
 </article>

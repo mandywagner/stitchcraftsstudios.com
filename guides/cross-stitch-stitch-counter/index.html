@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="53C5IKJKSmU4XArI0Q8JnHnEzPnyrsy5MnDb-zq51yw">
+<meta name="color-scheme" content="light only">
+<title>Cross Stitch Counter and Stitching Timer (Free, Works on Your Phone) | Stitch Crafts Studios</title>
+<meta name="description" content="Free cross stitch counter and stitching timer: tap to count stitches or rows, time your stitching sessions, save hours to your projects and find your stitches per hour.">
+<link rel="canonical" href="https://stitchcraftsstudios.com/guides/cross-stitch-stitch-counter/">
+<meta property="og:title" content="Cross Stitch Counter and Stitching Timer (Free, Works on Your Phone) | Stitch Crafts Studios">
+<meta property="og:description" content="Free cross stitch counter and stitching timer: tap to count stitches or rows, time your stitching sessions, save hours to your projects and find your stitches per hour.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://stitchcraftsstudios.com/guides/cross-stitch-stitch-counter/">
+<meta property="og:image" content="https://stitchcraftsstudios.com/images/loon.jpg">
+<link rel="icon" href="../../images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Questrial&family=Cormorant:wght@300;400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css?v=202612231031">
+<!-- MailerLite Universal -->
+<script>
+(function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[])
+.push(arguments);},l=d.createElement(e),l.async=1,l.src=u,
+n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})
+(window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');
+ml('account', '1533366');
+</script>
+<!-- End MailerLite Universal -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "name": "Cross Stitch Counter and Stitching Timer (Free, Works on Your Phone)", "description": "Free cross stitch counter and stitching timer: tap to count stitches or rows, time your stitching sessions, save hours to your projects and find your stitches per hour.", "author": {"@type": "Organization", "name": "Stitch Crafts Studios"}, "publisher": {"@type": "Organization", "name": "Stitch Crafts Studios", "url": "https://stitchcraftsstudios.com"}, "dateModified": "2026-12-23", "mainEntityOfPage": "https://stitchcraftsstudios.com/guides/cross-stitch-stitch-counter/"}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="../../" aria-label="Stitch Crafts Studios home"><img src="../../images/wordmark.png" alt="Stitch Crafts Studios" width="270" height="32"></a>
+<nav><a href="../../guides/">Guides</a><a href="../../free-pattern/">Free pattern</a><a href="../../about/">About</a><a class="btn" href="https://www.etsy.com/shop/StitchCraftsStudios">Shop patterns</a></nav>
+</div></header>
+<main>
+<article class="wrap narrow">
+<p class="crumbs"><a href="../../">Home</a> / <a href="../../guides/">Guides</a></p>
+<h1>Cross Stitch Counter and Stitching Timer (Free, Works on Your Phone)</h1>
+<script src="../../tools.js?v=2"></script>
+<p>Keep this page open next to your stitching. Tap the big button to count stitches or rows, and use the timer to see how long you've stitched. Your count and your timer are saved, even if you close the page.</p>
+
+<div class="calc tl tl-center" id="ct">
+<label class="tl-inline">Counting<input id="ctLabel" placeholder="stitches" maxlength="30"></label>
+<div class="tl-big" id="ctN" aria-live="polite">0</div>
+<button type="button" class="tl-plus" id="ctPlus">+1</button>
+<div class="tl-actions tl-mid"><button type="button" id="ctMinus">&minus;1</button><button type="button" id="ctPlus10">+10</button><button type="button" id="ctReset">Reset</button></div>
+<p class="tl-tip">On a computer, press the space bar to count.</p>
+</div>
+
+<h2>Stitching timer</h2>
+<div class="calc tl tl-center" id="tm">
+<div class="tl-big" id="tmT">0:00:00</div>
+<div class="tl-actions tl-mid"><button type="button" class="tl-btn" id="tmGo">Start</button><button type="button" id="tmReset">Reset</button></div>
+<label class="tl-check"><input type="checkbox" id="tmWake"> Keep my screen on while the timer runs</label>
+<div class="row tl-left"><label>Add this time to a project<select id="tmProj"></select></label><label id="tmNewL" hidden>New project name<input id="tmNew" maxlength="60"></label></div>
+<div class="tl-actions tl-mid"><button type="button" class="tl-btn" id="tmSave">Save time to project</button></div>
+<p class="tl-tip" id="tmMsg"></p>
+<div id="tmRate"></div>
+<h3>Recent sessions</h3><ul class="tl-log" id="tmLog"></ul>
+</div>
+<div id="tmBackup"></div>
+
+<h2>Find your stitches per hour</h2>
+<p>Reset the counter, start the timer and stitch as normal for 15 minutes or more, tapping +1 for each stitch (or +10 for each ten). Your stitches per hour shows up under the timer. Use it in the <a href="../../guides/how-many-stitches-per-day/">finish-on-time calculator</a> to see how many minutes a day you need.</p>
+
+<h2>Ways to use the counter</h2>
+<ul>
+<li><strong>Counting rows</strong> on a big block of one color, so you don't lose your place.</li>
+<li><strong>Counting stitches</strong> in a long line of backstitch or a border.</li>
+<li><strong>Counting finished blocks</strong> if you use the <a href="../../guides/cross-stitch-progress-tracker/">block method</a>.</li>
+</ul>
+<p class="next">See all your projects, hours and progress in one place with <a href="../../guides/my-cross-stitch-projects/">My Cross Stitch Projects</a>.</p>
+
+<script>
+(function(){var S=SCS,$=function(i){return document.getElementById(i)};
+var c=S.get('scs-counter',{n:0,label:''});$('ctLabel').value=c.label||'';
+function show(){$('ctN').textContent=c.n.toLocaleString();S.set('scs-counter',c);rate()}
+function add(k){c.n=Math.max(0,c.n+k);show();if(navigator.vibrate)navigator.vibrate(15)}
+$('ctPlus').onclick=function(){add(1)};$('ctMinus').onclick=function(){add(-1)};$('ctPlus10').onclick=function(){add(10)};
+$('ctReset').onclick=function(){if(c.n&&!confirm('Reset the counter to 0?'))return;c.n=0;show()};
+$('ctLabel').oninput=function(){c.label=this.value;S.set('scs-counter',c)};
+document.addEventListener('keydown',function(e){if(e.code=='Space'&&!/INPUT|TEXTAREA|SELECT|BUTTON/.test(e.target.tagName)){e.preventDefault();add(1)}});
+var t=S.get('scs-timer',{start:null,acc:0}),lock=null;
+function ms(){return t.acc+(t.start?Date.now()-t.start:0)}
+function fmt(x){var s=Math.floor(x/1000);return Math.floor(s/3600)+':'+('0'+Math.floor(s/60)%60).slice(-2)+':'+('0'+s%60).slice(-2)}
+function tick(){$('tmT').textContent=fmt(ms());$('tmGo').textContent=t.start?'Pause':(t.acc?'Resume':'Start');rate()}
+function wake(){if(!('wakeLock' in navigator))return;if(t.start&&$('tmWake').checked){if(!lock)navigator.wakeLock.request('screen').then(function(l){lock=l;l.addEventListener('release',function(){lock=null})}).catch(function(){})}else if(lock){lock.release();lock=null}}
+$('tmGo').onclick=function(){if(t.start){t.acc+=Date.now()-t.start;t.start=null}else t.start=Date.now();S.set('scs-timer',t);tick();wake()};
+$('tmReset').onclick=function(){if(ms()>60000&&!confirm('Reset the timer without saving this time?'))return;t={start:null,acc:0};S.set('scs-timer',t);tick();wake()};
+$('tmWake').checked=!!S.get('scs-wake',false);$('tmWake').onchange=function(){S.set('scs-wake',this.checked);wake()};
+document.addEventListener('visibilitychange',function(){if(document.visibilityState=='visible')wake()});
+if(!('wakeLock' in navigator))$('tmWake').parentNode.hidden=true;
+function projs(){var p=S.get('scs-projects',[]).filter(function(x){return x.status!='done'}),cur=$('tmProj').value;
+ $('tmProj').innerHTML=p.map(function(x){return '<option value="'+x.id+'">'+S.esc(x.name)+'</option>'}).join('')+'<option value="new">+ New project</option>';
+ if(cur&&$('tmProj').querySelector('option[value="'+cur+'"]'))$('tmProj').value=cur;else if(!p.length)$('tmProj').value='new';$('tmNewL').hidden=$('tmProj').value!='new'}
+$('tmProj').onchange=function(){$('tmNewL').hidden=this.value!='new'};
+function log(){var l=S.get('scs-log',[]);$('tmLog').innerHTML=l.length?l.slice(0,8).map(function(e){return '<li><span>'+new Date(e.d).toLocaleDateString(undefined,{month:'short',day:'numeric'})+'</span> '+S.esc(e.p)+' <b>'+fmt(e.s*1000).replace(/:\d\d$/,'')+'</b></li>'}).join(''):'<li class="tl-empty">No saved sessions yet.</li>'}
+$('tmSave').onclick=function(){var x=ms(),msg=$('tmMsg');if(x<60000){msg.textContent='Stitch for at least a minute before saving.';return}
+ var p=S.get('scs-projects',[]),id=$('tmProj').value,pr;
+ if(id=='new'){var nm=$('tmNew').value.trim();if(!nm){msg.textContent='Type a name for the new project.';$('tmNew').focus();return}
+  pr={id:'p'+Date.now(),name:nm,pattern:'',start:new Date().toISOString().slice(0,10),due:'',total:0,pct:0,secs:0,notes:'',status:'wip',photo:''};p.unshift(pr)}
+ else pr=p.filter(function(q){return q.id==id})[0];
+ if(!pr)return;var s=Math.round(x/1000);pr.secs=(pr.secs||0)+s;if(!S.set('scs-projects',p))return;
+ var l=S.get('scs-log',[]);l.unshift({d:new Date().toISOString(),s:s,p:pr.name});S.set('scs-log',l.slice(0,60));
+ t={start:null,acc:0};S.set('scs-timer',t);$('tmNew').value='';projs();$('tmProj').value=pr.id;$('tmNewL').hidden=true;tick();wake();log();
+ msg.innerHTML='Saved '+fmt(s*1000).replace(/:\d\d$/,'')+' to <strong>'+S.esc(pr.name)+'</strong>. <a href="../../guides/my-cross-stitch-projects/">See your projects</a>'};
+function rate(){var x=ms(),el=$('tmRate');if(!el)return;if(c.n>=20&&x>=5*60000){el.innerHTML='<p class="tl-sum">You counted '+c.n.toLocaleString()+' in '+fmt(x).replace(/:\d\d$/,'')+'. That\u2019s about <strong>'+Math.round(c.n/(x/3600000)).toLocaleString()+' an hour</strong>.</p>'}else el.innerHTML=''}
+S.backupBox($('tmBackup'),function(){c=S.get('scs-counter',{n:0,label:''});t=S.get('scs-timer',{start:null,acc:0});show();tick();projs();log()});
+show();tick();projs();log();wake();setInterval(tick,1000);})();
+</script>
+
+</article>
+<section class="signup" id="signup"><div class="wrap joinrow">
+<div class="joinimg"><img src="../../images/botanical-sampler-freebie.jpg" alt="Free botanical cross stitch sampler pattern stitched in a wooden hoop" width="800" height="644" loading="lazy"></div>
+<div class="joinform"><div class="ml-embedded" data-form="BkST3A"></div>
+<p class="small center"><a href="../../free-pattern/">More about the list</a></p></div>
+</div></section>
+<section class="band"><div class="wrap">
+<h2 class="center">Patterns to try</h2>
+<p class="center">From the Stitch Crafts Studios shop on Etsy.</p>
+<div class="pgrid three"><a class="pcard" href="https://www.etsy.com/listing/4584536629"><img src="../../images/gingerbread-man.jpg" alt="Gingerbread Man cross stitch pattern finished in a hoop" loading="lazy"><span>Gingerbread Man</span></a><a class="pcard" href="https://www.etsy.com/listing/4646361361"><img src="../../images/moose.jpg" alt="Moose cross stitch pattern finished in a hoop" loading="lazy"><span>Moose</span></a><a class="pcard" href="https://www.etsy.com/listing/4646363133"><img src="../../images/snowleopard.jpg" alt="Snow Leopard cross stitch pattern finished in a hoop" loading="lazy"><span>Snow Leopard</span></a></div>
+<p class="center"><a class="btn" href="https://www.etsy.com/shop/StitchCraftsStudios">Browse all patterns</a></p>
+</div></section>
+<section class="wrap"><h2 class="center">More free guides</h2>
+<div class="ggrid"><a class="gcard" href="../../guides/how-to-cross-stitch-for-beginners/"><h3>How to Cross Stitch: A Beginner's Guide</h3><p>Your very first stitches, from reading the chart to tying off.</p><span class="more">Read the guide &rarr;</span></a><a class="gcard" href="../../guides/cross-stitch-color-swap-guide/"><h3>How to Change the Colors in a Cross Stitch Pattern</h3><p>Swap floss colors without losing the shading, plus 6 DMC palettes.</p><span class="more">Read the guide &rarr;</span></a><a class="gcard" href="../../guides/how-to-make-a-cross-stitch-kit/"><h3>A Great DIY Gift: How to Make Your Own Cross Stitch Kit</h3><p>Turn a PDF pattern into a ready-to-stitch gift kit.</p><span class="more">Read the guide &rarr;</span></a></div></section>
+</main>
+<footer><div class="wrap">
+<p><img src="../../images/wordmark.png" alt="Stitch Crafts Studios" width="200" height="24"></p>
+<p>Modern cross stitch patterns by MWDesigns.</p>
+<p><a href="https://www.etsy.com/shop/StitchCraftsStudios">Etsy shop</a> &middot; <a href="../../guides/">Free guides</a> &middot; <a href="../../free-pattern/">Free pattern</a> &middot; <a href="../../about/">About</a></p>
+<p class="small">&copy; 2026 MWDesigns / Stitch Crafts Studios</p>
+</div></footer>
+</body>
+</html>
