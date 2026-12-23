@@ -16,7 +16,7 @@
 <link rel="icon" href="../../images/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Questrial&family=Cormorant:wght@300;400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../styles.css?v=202612231031">
+<link rel="stylesheet" href="../../styles.css?v=202612231133">
 <!-- MailerLite Universal -->
 <script>
 (function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[])
@@ -31,7 +31,7 @@ ml('account', '1533366');
 <body>
 <header class="top"><div class="wrap">
 <a class="brand" href="../../" aria-label="Stitch Crafts Studios home"><img src="../../images/wordmark.png" alt="Stitch Crafts Studios" width="270" height="32"></a>
-<nav><a href="../../guides/">Guides</a><a href="../../free-pattern/">Free pattern</a><a href="../../about/">About</a><a class="btn" href="https://www.etsy.com/shop/StitchCraftsStudios">Shop patterns</a></nav>
+<nav><a href="../../my-stitching/">My Stitching</a><a href="../../guides/">Guides</a><a href="../../free-pattern/">Free pattern</a><a class="nav-about" href="../../about/">About</a><a class="btn" href="https://www.etsy.com/shop/StitchCraftsStudios">Shop<span class="nav-long"> patterns</span></a></nav>
 </div></header>
 <main>
 <article class="wrap narrow">
@@ -102,7 +102,7 @@ $('tmSave').onclick=function(){var x=ms(),msg=$('tmMsg');if(x<60000){msg.textCon
   pr={id:'p'+Date.now(),name:nm,pattern:'',start:new Date().toISOString().slice(0,10),due:'',total:0,pct:0,secs:0,notes:'',status:'wip',photo:''};p.unshift(pr)}
  else pr=p.filter(function(q){return q.id==id})[0];
  if(!pr)return;var s=Math.round(x/1000);pr.secs=(pr.secs||0)+s;if(!S.set('scs-projects',p))return;
- var l=S.get('scs-log',[]);l.unshift({d:new Date().toISOString(),s:s,p:pr.name});S.set('scs-log',l.slice(0,60));
+ var l=S.get('scs-log',[]);l.unshift({d:new Date().toISOString(),s:s,p:pr.name});S.set('scs-log',l.slice(0,60));var ys=S.get('scs-year-secs',{}),yk=String(new Date().getFullYear());ys[yk]=(ys[yk]||0)+s;S.set('scs-year-secs',ys);
  t={start:null,acc:0};S.set('scs-timer',t);$('tmNew').value='';projs();$('tmProj').value=pr.id;$('tmNewL').hidden=true;tick();wake();log();
  msg.innerHTML='Saved '+fmt(s*1000).replace(/:\d\d$/,'')+' to <strong>'+S.esc(pr.name)+'</strong>. <a href="../../guides/my-cross-stitch-projects/">See your projects</a>'};
 function rate(){var x=ms(),el=$('tmRate');if(!el)return;if(c.n>=20&&x>=5*60000){el.innerHTML='<p class="tl-sum">You counted '+c.n.toLocaleString()+' in '+fmt(x).replace(/:\d\d$/,'')+'. That\u2019s about <strong>'+Math.round(c.n/(x/3600000)).toLocaleString()+' an hour</strong>.</p>'}else el.innerHTML=''}
@@ -128,7 +128,7 @@ show();tick();projs();log();wake();setInterval(tick,1000);})();
 <footer><div class="wrap">
 <p><img src="../../images/wordmark.png" alt="Stitch Crafts Studios" width="200" height="24"></p>
 <p>Modern cross stitch patterns by MWDesigns.</p>
-<p><a href="https://www.etsy.com/shop/StitchCraftsStudios">Etsy shop</a> &middot; <a href="../../guides/">Free guides</a> &middot; <a href="../../free-pattern/">Free pattern</a> &middot; <a href="../../about/">About</a></p>
+<p><a href="https://www.etsy.com/shop/StitchCraftsStudios">Etsy shop</a> &middot; <a href="../../my-stitching/">My Stitching</a> &middot; <a href="../../guides/">Free guides</a> &middot; <a href="../../free-pattern/">Free pattern</a> &middot; <a href="../../about/">About</a></p>
 <p class="small">&copy; 2026 MWDesigns / Stitch Crafts Studios</p>
 </div></footer>
 </body>
