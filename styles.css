@@ -93,9 +93,10 @@ table.pdft tr.band td{background:#f3f5ec}
 .pdffoot p{margin:.25em 0}
 .pdffoot strong{color:var(--sage);font-weight:400}
 .pdfbig{font-family:"Cormorant",serif;font-size:1.35rem;color:var(--sage)}
-.dmccols{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.dmccols{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+table.dmct td.nm{text-align:left;white-space:normal}
 table.dmct td,table.dmct th{text-align:center}
 table.dmct tbody th{background:none;border-right:0;color:#4a4a44;font-weight:700}
 .sw{display:inline-block;width:26px;height:10px;border:1px solid rgba(0,0,0,.12);vertical-align:middle}
-@media (max-width:820px){.dmccols{grid-template-columns:repeat(2,1fr)}.pdfhead h3{font-size:1.6rem}}
+@media (max-width:820px){.dmccols{grid-template-columns:1fr}.pdfhead h3{font-size:1.6rem}}
 @media (max-width:480px){.dmccols{grid-template-columns:1fr}}
