@@ -108,3 +108,4 @@ figure.steps.one.xwide{grid-template-columns:minmax(0,100%)}
 figure.steps img{width:100%;height:auto;border-radius:6px;border:1px solid #e4e1d6;background:#fff}
 figure.steps figcaption{grid-column:1/-1;font-size:.92em;color:#6b6b63;margin-top:2px}
 @media(max-width:600px){figure.steps,figure.steps.two{grid-template-columns:1fr}}
+.gloss dt{font-weight:700;color:var(--navy-d);margin-top:14px}.gloss dd{margin:2px 0 0 0}
