@@ -1,4 +1,4 @@
-:root{--navy:#2e485e;--navy-d:#22384a;--cream:#f4eee4;--paper:#fbf8f3;--ink:#2a2f35;--muted:#5d6670;--line:#e3dccf;--accent:#8a5a3b}
+:root{color-scheme:only light;--navy:#2e485e;--navy-d:#22384a;--cream:#f4eee4;--paper:#fbf8f3;--ink:#2a2f35;--muted:#5d6670;--line:#e3dccf;--accent:#8a5a3b}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 "Century Gothic","Questrial",system-ui,sans-serif}
@@ -71,3 +71,9 @@ footer .small{color:#b9c3cc}
 .joinform .ml-embedded{max-width:440px;margin:0 auto}
 article.narrow .joinrow{width:min(900px,92vw);position:relative;left:50%;transform:translateX(-50%)}
 @media (max-width:720px){.joinrow{grid-template-columns:1fr}}
+.offer{background:var(--cream);border:1px solid var(--line);border-left:5px solid var(--navy);border-radius:6px;padding:18px 22px;margin:2em 0}
+.offer p{margin:.4em 0}
+.offer .offer-h{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.45em;color:var(--navy);margin-top:0}
+.offer .btn{display:inline-block;margin-top:.4em}
+html{scroll-behavior:smooth}
+.signup{scroll-margin-top:70px}
