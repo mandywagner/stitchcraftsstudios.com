@@ -289,3 +289,6 @@ nav a{white-space:nowrap}
 .db-sw{display:flex;flex-direction:column;align-items:center;width:34px;font-size:.62rem;line-height:1.1;color:var(--muted,#6b6b63);overflow:hidden;white-space:nowrap}
 .db-sw i{display:block;width:22px;height:22px;border-radius:4px;border:1px solid rgba(0,0,0,.18);margin-bottom:2px}
 .db-buy{margin-top:.4em;border-top:1px solid #eee;padding-top:.6em;font-size:1rem}
+/* project photo: always a square */
+.tl-pj .tl-ph{flex:0 0 130px;width:130px;height:130px;aspect-ratio:1/1}
+@media(max-width:560px){.tl-pj .tl-ph{flex:0 0 auto;width:100%;max-width:220px;height:auto;aspect-ratio:1/1}}
