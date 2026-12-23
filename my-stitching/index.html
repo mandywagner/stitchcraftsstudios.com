@@ -16,7 +16,7 @@
 <link rel="icon" href="../images/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Questrial&family=Cormorant:wght@300;400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../styles.css?v=202612231133">
+<link rel="stylesheet" href="../styles.css?v=202612231138">
 <!-- MailerLite Universal -->
 <script>
 (function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[])
@@ -109,8 +109,13 @@ function goals(){var data=S.get('scs-goals',{years:{}}),ys=data.years||{},now=ne
   return '<div class="tl-goal'+(!lim&&v>=g.target?' done':'')+(lim&&v>g.target?' over':'')+'"><div class="tl-goal-top"><strong>'+nm+'</strong><span>'+v.toLocaleString()+' / '+Number(g.target).toLocaleString()+'</span></div><div class="tl-bar"><span style="width:'+pct+'%"></span></div></div>'}).join('')}
 function floss(){var st=S.get('scs-stash',{}),all=S.D.concat(S.A),have=[],buy=[];all.forEach(function(d){if(st[d.key]=='have')have.push(d);else if(st[d.key]=='buy')buy.push(d)});
  if(!have.length&&!buy.length){$('dbFlossBody').innerHTML='<p class="tl-empty">No floss saved yet. <a href="'+R+'guides/dmc-floss-stash-tracker/">Mark what you own</a>.</p>';return}
+ function sw(d){var n=d.brand=='Anchor'?'A'+d.n:d.n;return '<span class="db-sw" title="'+S.esc((d.brand=='Anchor'?'Anchor ':'DMC ')+d.n+' '+d.name)+'"><i style="background:'+d.hex+'"></i>'+S.esc(n)+'</span>'}
+ function num(a,b){return (parseInt(a.n,10)||1e9)-(parseInt(b.n,10)||1e9)||String(a.n).localeCompare(String(b.n))}
+ have.sort(num);buy.sort(num);
  $('dbFlossBody').innerHTML='<p class="db-stat"><strong>'+have.length+'</strong> color'+(have.length==1?'':'s')+' in your stash</p>'+
-  (buy.length?'<p><strong>Shopping list ('+buy.length+'):</strong></p><div class="db-chips">'+buy.slice(0,12).map(function(d){return S.chip(d)}).join('')+'</div>'+(buy.length>12?'<p class="tl-note">+ '+(buy.length-12)+' more</p>':''):'<p class="tl-note">Your shopping list is empty.</p>')}
+  (have.length?'<div class="db-sws'+(have.length>60?' db-scroll':'')+'">'+have.map(sw).join('')+'</div>':'')+
+  '<p class="db-stat db-buy"><strong>Shopping list</strong>'+(buy.length?' ('+buy.length+')':'')+'</p>'+
+  (buy.length?'<div class="db-sws'+(buy.length>60?' db-scroll':'')+'">'+buy.map(sw).join('')+'</div>':'<p class="tl-note">Nothing on your shopping list.</p>')}
 function saved(){var out=[],L=S.get('scs-lettering',null),F=S.get('scs-fabric-colors',''),FB=S.get('scs-fabric',null),Y=S.get('scs-layout',null),pk=S.get('scs-picks',[]),lb=S.get('scs-labels',''),bt=S.get('scs-block-tracker-pct',null);
  function it(slug,t,d){out.push('<li><a href="'+R+'guides/'+slug+'/"><strong>'+t+'</strong></a> '+d+'</li>')}
  if(L&&L.ltText&&L.ltText.trim())it('cross-stitch-name-chart-maker','Name chart:','“'+S.esc(L.ltText.trim().split(/\n/)[0].slice(0,40))+'”');
