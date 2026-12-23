@@ -100,3 +100,9 @@ table.dmct tbody th{background:none;border-right:0;color:#4a4a44;font-weight:700
 .sw{display:inline-block;width:26px;height:10px;border:1px solid rgba(0,0,0,.12);vertical-align:middle}
 @media (max-width:820px){.dmccols{grid-template-columns:1fr}.pdfhead h3{font-size:1.6rem}}
 @media (max-width:480px){.dmccols{grid-template-columns:1fr}}
+figure.steps{margin:22px 0 26px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:start}
+figure.steps.two{grid-template-columns:1fr 1fr}
+figure.steps.one{grid-template-columns:minmax(0,420px)}
+figure.steps img{width:100%;height:auto;border-radius:6px;border:1px solid #e4e1d6;background:#fff}
+figure.steps figcaption{grid-column:1/-1;font-size:.92em;color:#6b6b63;margin-top:2px}
+@media(max-width:600px){figure.steps,figure.steps.two{grid-template-columns:1fr}}
